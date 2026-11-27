@@ -9,9 +9,6 @@ Original file is located at
 #Dashboard in Python
 """
 
-# instalamos o streamlit
-!pip install -q streamlit
-
 # Fizemos os imports necessarios
 import pandas as pd
 import plotly.express as px
@@ -22,7 +19,7 @@ st.set_page_config(page_title= 'DashCovid', layout= 'wide')
 #título para os Dashboard
 st.title('Dashboard COVID sobre dados de Covid-19 no ano de 2020')
 
-df = pd.read_csv('/content/WHO_time_series.csv')
+df = pd.read_csv('WHO_time_series.csv')
 
 fig1 = px.line(df, x = 'Date_reported', y = 'Cumulative_cases', color = 'Country', title ='Dados de Covid19 np mundo-segundo OMS')
 fig1.update_layout(xaxis_title = 'Data', yaxis_title = 'número de casos', title_font_size = 30)
